@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)", "Edit(./.env)", "Edit(./secrets/**)",
+      "Bash(rm -rf:*)", "Bash(sudo:*)", "Bash(curl:*)", "Bash(wget:*)", "Bash(git push --force:*)", "Bash(chmod 777:*)"
+    ],
+    "ask": ["Bash(git push:*)", "Bash(npm publish:*)"],
+    "allow": ["Bash(npm test:*)", "Bash(pytest:*)", "Bash(git status)", "Bash(git diff:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "python3 .claude/hooks/validate_edit.py" }] },
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "python3 .claude/hooks/validate_bash.py" }] }
+    ]
+  }
+}
